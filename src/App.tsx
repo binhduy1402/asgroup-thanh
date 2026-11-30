@@ -11,6 +11,7 @@ import Capabilities from "./components/Capabilities";
 import ContactForm from "./components/ContactForm";
 import Footer from "./components/Footer";
 import BackToTop from "./components/BackToTop";
+import FloatingContact from "./components/FloatingContact";
 
 import { Collection } from "./types";
 import {
@@ -69,17 +70,15 @@ const observer = new IntersectionObserver(
     }
   };
 
+const isModalOpen = !!selectedStory || !!selectedCollection;
+
 useEffect(() => {
-  if (selectedStory) {
-    document.body.style.overflow = "hidden";
-  } else {
-    document.body.style.overflow = "";
-  }
+  document.body.style.overflow = isModalOpen ? "hidden" : "";
 
   return () => {
     document.body.style.overflow = "";
   };
-}, [selectedStory]);
+}, [isModalOpen]);
 
 const handleCollectionInquire = (title: string) => {
   setPrefilledProduct(`Báo giá sỉ bộ sản phẩm: ${title}`);
@@ -109,6 +108,23 @@ const prevStoryImage = () => {
       : prev - 1
   );
 };
+
+useEffect(() => {
+  if (!isModalOpen) return;
+
+  const handleKeyDown = (e: KeyboardEvent) => {
+    if (e.key === "Escape") {
+      setSelectedCollection(null);
+      closeStory();
+    } else if (story && totalSlides > 1) {
+      if (e.key === "ArrowRight") nextStoryImage();
+      else if (e.key === "ArrowLeft") prevStoryImage();
+    }
+  };
+
+  window.addEventListener("keydown", handleKeyDown);
+  return () => window.removeEventListener("keydown", handleKeyDown);
+}, [isModalOpen, story, totalSlides]);
 
 const changeStoryImage = (index: number) => {
   if (index === currentStoryImage) return;
@@ -188,12 +204,22 @@ useEffect(() => {
       />
 
       <Footer />
-      {!selectedCollection && !story && <BackToTop />}
+      {!isModalOpen && (
+        <>
+          <FloatingContact />
+          <BackToTop />
+        </>
+      )}
       {/* Collection Modal */}
       {selectedCollection && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto p-4">
+        <div
+          className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedCollection.title}
+        >
           <div
-            className="fixed inset-0 bg-charcoal-text/70 backdrop-blur-md"
+            className="fixed inset-0 bg-charcoal-text/70 backdrop-blur-md animate-fadeIn"
             onClick={() => setSelectedCollection(null)}
           />
 
@@ -209,20 +235,28 @@ useEffect(() => {
               border-[#B6522C]/15
               bg-white
               shadow-2xl
+              animate-scaleUp
             "
           >
             <button
               onClick={() => setSelectedCollection(null)}
+              aria-label="Đóng"
               className="
                 absolute
                 right-4
                 top-4
                 z-20
+                flex
+                h-9
+                w-9
+                items-center
+                justify-center
                 rounded-full
-                bg-white
-                p-2
+                bg-black/40
+                text-white
+                backdrop-blur-md
                 transition-colors
-                hover:bg-white
+                hover:bg-black/60
               "
             >
               <X className="h-4 w-4" />
@@ -342,6 +376,7 @@ useEffect(() => {
                     gap-2
                     rounded-xl
                     bg-[#b6522c]
+                    shadow-[0_12px_30px_rgba(182,82,44,0.22)]
                     px-6
                     py-3
                     text-xs
@@ -395,6 +430,9 @@ useEffect(() => {
         <div
           className="fixed inset-0 z-[9999] overflow-y-auto bg-black/75 backdrop-blur-sm sm:p-6"
           onClick={closeStory}
+          role="dialog"
+          aria-modal="true"
+          aria-label={story.title}
         >
           <div
             onClick={(e) => e.stopPropagation()}

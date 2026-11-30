@@ -46,6 +46,8 @@ export default function Footer() {
                 <img
                   src={logo}
                   alt="AS Group"
+                  loading="lazy"
+                  decoding="async"
                   className="h-14 w-auto brightness-110 contrast-115 saturate-110 drop-shadow-[0_2px_8px_rgba(255,255,255,0.08)]"
                 />
               </a>
@@ -113,33 +115,33 @@ export default function Footer() {
             </h4>
 
             <div className="space-y-3.5 text-xs">
-              <a href="mailto:tina@asgroup.vn" className="flex items-start gap-2.5">
+              <a href="mailto:sales6@asgroup.com.vn" className="group flex items-start gap-2.5">
                 <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/5">
                   <Mail className="h-3 w-3 text-muted-gold" />
                 </span>
                 <div>
                   <p className="mb-0.5 uppercase tracking-wider text-white/40">Email</p>
-                  <p className="text-white/80">sales6@asgroup.com.vn</p>
+                  <p className="text-white/80 transition-colors group-hover:text-[#e0a67e]">sales6@asgroup.com.vn</p>
                 </div>
               </a>
 
-              <a href="https://www.asgroup.com.vn" target="_blank" rel="noreferrer" className="flex items-start gap-2.5">
+              <a href="https://www.asgroup.com.vn" target="_blank" rel="noreferrer" className="group flex items-start gap-2.5">
                 <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/5">
                   <Globe className="h-3 w-3 text-muted-gold" />
                 </span>
                 <div>
                   <p className="mb-0.5 uppercase tracking-wider text-white/40">Website</p>
-                  <p className="text-white/80">www.asgroup.com.vn</p>
+                  <p className="text-white/80 transition-colors group-hover:text-[#e0a67e]">www.asgroup.com.vn</p>
                 </div>
               </a>
 
-              <a href="tel:0942181822" className="flex items-start gap-2.5">
+              <a href="tel:0942181822" className="group flex items-start gap-2.5">
                 <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/5">
                   <Phone className="h-3 w-3 text-muted-gold" />
                 </span>
                 <div>
                   <p className="mb-0.5 uppercase tracking-wider text-white/40">Hotline</p>
-                  <p className="text-white/80">0942 181 822 - Ms. Thanh</p>
+                  <p className="text-white/80 transition-colors group-hover:text-[#e0a67e]">0942 181 822 - Ms. Thanh</p>
                 </div>
               </a>
 

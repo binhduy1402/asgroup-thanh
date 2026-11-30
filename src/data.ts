@@ -1,15 +1,17 @@
 import { Collection, PhilosophyItem, WorkflowStep, Project, Testimonial } from "./types";
 
-import collection1 from "./assets/collection/collection1.jpg";
-import collection2 from "./assets/collection/collection2.png";
-import collection3 from "./assets/collection/collection3.jpg";
-import collection4 from "./assets/collection/collection4.jpg";
+import collection1 from "./assets/collection/collection1.webp";
+import collection2 from "./assets/collection/collection2.webp";
+import collection3 from "./assets/collection/collection3.webp";
+import collection4 from "./assets/collection/collection4.webp";
 
 export const BRAND_INFO = {
   name: "AS Group",
   tagline: "Heritage & Grace",
   hotline: "0942 181 822 - Ms. Thanh",
+  hotlineTel: "0942181822",
   email: "sales6@asgroup.com.vn",
+  zaloUrl: "https://zalo.me/2446504417439174890",
   address: "Binh Trung Ward, Ho Chi Minh City, Vietnam",
 };
 

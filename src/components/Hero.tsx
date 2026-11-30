@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
 
-import hero1 from "../assets/hero01.jpg";
-import hero2 from "../assets/hero02.avif";
-import hero3 from "../assets/hero03.jpg";
-import hero4 from "../assets/hero04.jpg";
+import hero1 from "../assets/hero01.webp";
+import hero2 from "../assets/hero02.webp";
+import hero3 from "../assets/hero03.webp";
+import hero4 from "../assets/hero04.webp";
 
 import zaloQR from "../assets/zalo-qr.png";
 
@@ -122,7 +122,7 @@ export default function Hero({ onDiscoverClick, onConsultClick }: HeroProps) {
             </div>
 
             <h1 className="mt-4 relative">
-              <span className="block whitespace-nowrap font-['Lora'] font-bold text-[#2d1f3d] leading-[0.95] tracking-[-0.015em] text-[1.85rem] xs:text-[2.15rem] sm:text-[3.6rem] md:text-[4.4rem] lg:text-[5.2rem] lg:whitespace-normal">
+              <span className="block whitespace-nowrap font-serif font-bold text-[#2d1f3d] leading-[0.95] tracking-[-0.015em] text-[1.85rem] xs:text-[2.15rem] sm:text-[3.6rem] md:text-[4.4rem] lg:text-[5.2rem] lg:whitespace-normal">
                 Giải Pháp
                 <span className="hidden lg:inline">
                   <br />
@@ -131,7 +131,7 @@ export default function Hero({ onDiscoverClick, onConsultClick }: HeroProps) {
                 Quà Tặng
               </span>
 
-              <span className="mt-2 block font-['Lora'] italic font-semibold leading-[1.2] tracking-[-0.01em] text-[2rem] pt-1 xs:text-[2.3rem] sm:text-[2.9rem] md:text-[3.5rem] lg:text-[4.2rem] bg-gradient-to-r from-[#b6522c] via-[#c66a3f] to-[#8a3f1e] bg-clip-text text-transparent drop-shadow-[0_2px_10px_rgba(138,63,30,0.15)] lg:-mr-16 lg:pr-4">
+              <span className="mt-2 block font-serif italic font-semibold leading-[1.2] tracking-[-0.01em] text-[2rem] pt-1 xs:text-[2.3rem] sm:text-[2.9rem] md:text-[3.5rem] lg:text-[4.2rem] bg-gradient-to-r from-[#b6522c] via-[#c66a3f] to-[#8a3f1e] bg-clip-text text-transparent drop-shadow-[0_2px_10px_rgba(138,63,30,0.15)] lg:-mr-16 lg:pr-4">
                 Trao Dấu Ấn
                 <br />
                 Vững Thương Hiệu
@@ -191,7 +191,9 @@ export default function Hero({ onDiscoverClick, onConsultClick }: HeroProps) {
                           <div className="pointer-events-none absolute inset-0 z-20 rounded-xl bg-gradient-to-t from-[#5c2258]/25 via-transparent to-white/15" />
                           <img
                             src={image}
-                            alt={`Hero ${i + 1}`}
+                            alt={`Quà tặng doanh nghiệp AS Group ${i + 1}`}
+                            decoding="async"
+                            fetchPriority={i === 0 ? "high" : "low"}
                             className="h-full w-full rounded-xl object-cover"
                           />
                           {/* dot indicators removed */}
@@ -221,7 +223,7 @@ export default function Hero({ onDiscoverClick, onConsultClick }: HeroProps) {
                           <div className="pointer-events-none absolute inset-0 z-20 rounded-xl bg-gradient-to-t from-[#5c2258]/25 via-transparent to-white/15" />
                           <img
                             src={image}
-                            alt={`Hero ${i + 1}`}
+                            alt={`Quà tặng doanh nghiệp AS Group ${i + 1}`}
                             className="h-full w-full rounded-xl object-cover"
                           />
                         </div>

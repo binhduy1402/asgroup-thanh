@@ -114,7 +114,7 @@ export default function About() {
                   </div>
 
                   <div
-                    className={`font-['Cormorant_Garamond'] font-bold leading-none tracking-tight text-[#8F3516] drop-shadow-[0_1px_2px_rgba(182,82,44,0.18)] ${
+                    className={`font-display font-bold leading-none tracking-tight text-[#8F3516] drop-shadow-[0_1px_2px_rgba(182,82,44,0.18)] ${
                       item.value.length >= 9
                         ? "text-3xl xl:text-4xl"
                         : "text-4xl xl:text-5xl"
